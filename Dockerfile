@@ -10,6 +10,9 @@ FROM documenso/documenso:v2.22.0
 
 USER root
 
+# Create the data directory with correct ownership for the nodejs user (UID 1001)
+RUN mkdir -p /opt/documenso/documents && chown -R nodejs:nodejs /opt/documenso
+
 # Copy the idempotent admin-claim script (post_deploy)
 COPY setup-admin.sh /setup-admin.sh
 RUN chmod +x /setup-admin.sh

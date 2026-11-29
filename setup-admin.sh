@@ -15,10 +15,10 @@ ADMIN_NAME="${ADMIN_NAME:-ARDOT Admin}"
 
 echo "setup-admin: checking if admin user exists..."
 
-# Wait for the app to be ready
+# Wait for the app to be ready (use wget — busybox in alpine doesn't have curl)
 for i in $(seq 1 60); do
-  code=$(curl -s -o /dev/null -w '%{http_code}' -m 5 http://localhost:3000/api/health 2>/dev/null || echo "000")
-  if [ "$code" -ge 200 ] && [ "$code" -lt 500 ]; then
+  code=$(wget -q -O /dev/null --spider -T 5 http://localhost:3000/api/health 2>/dev/null && echo "200" || echo "000")
+  if [ "$code" = "200" ]; then
     echo "setup-admin: app is ready (HTTP $code)."
     break
   fi
