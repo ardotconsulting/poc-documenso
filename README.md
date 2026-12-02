@@ -33,3 +33,4 @@ docker run -d -p 3000:3000 \
 ```
 
 The container runs Prisma migrations on startup, then serves the app on port 3000.
+
